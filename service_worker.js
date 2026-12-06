@@ -41,9 +41,23 @@ chrome.action.onClicked.addListener(async () => {
 	await setBadge(next);
 });
 
+// YouTube の Shorts は集中モードの ON/OFF に関係なくホームへ移す
+function isShortsUrl(url) {
+	const { hostname, pathname } = new URL(url);
+	return (
+		matchesDomain(hostname, "youtube.com") &&
+		hostname !== "music.youtube.com" &&
+		pathname.startsWith("/shorts")
+	);
+}
+
 // すでにあるタブやURL変更を監視してブロック
 async function maybeBlock(tabId, url) {
 	if (!url || !url.startsWith("http")) return;
+	if (isShortsUrl(url)) {
+		await chrome.tabs.update(tabId, { url: "https://www.youtube.com/" });
+		return;
+	}
 	const { focusEnabled } = await getState();
 	if (!focusEnabled) return;
 

@@ -15,6 +15,9 @@
 ### ON / OFF
 ツールバーの Focus Shield アイコンをクリックすると集中モードの ON/OFF が切り替わります。ON の間はバッジに「ON」と表示されます。
 
+### YouTube Shorts
+集中モードの ON/OFF に関係なく、YouTube の Shorts は常に表示しません。ホーム・検索・チャンネルの Shorts 棚やサイドバーの「ショート」を隠し、`/shorts/...` の URL を開くと YouTube のホームに移ります。
+
 ### ブロックドメインの管理
 拡張機能の**オプションページ**からブロック対象のドメインを管理できます。
 
@@ -42,6 +45,8 @@
 ├── manifest.json       # 拡張機能マニフェスト
 ├── config.json         # デフォルトのブロックドメイン設定
 ├── service_worker.js   # バックグラウンド処理（ブロック判定・状態管理）
+├── hide_shorts.css     # YouTube の Shorts を隠す CSS
+├── hide_shorts.js      # 検索の絞り込み「ショート」を隠す
 ├── blocked.html        # ブロック画面
 ├── blocked.js          # ブロック画面のスクリプト
 ├── options.html        # オプションページ

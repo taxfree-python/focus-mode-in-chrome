@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "Focus Shield Simple",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "集中モード中は設定したサイトをブロック画面に置き換えます。",
 	"icons": {
 		"16": "icon16.png",
@@ -17,11 +17,21 @@
 			"48": "icon48.png"
 		}
 	},
-	"background": { "service_worker": "service_worker.js" },
+	"background": {
+		"service_worker": "service_worker.js"
+	},
 	"permissions": ["storage", "tabs"],
 	"host_permissions": ["<all_urls>"],
 	"options_ui": {
 		"page": "options.html",
 		"open_in_tab": true
-	}
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+			"css": ["hide_shorts.css"],
+			"run_at": "document_start",
+			"js": ["hide_shorts.js"]
+		}
+	]
 }
